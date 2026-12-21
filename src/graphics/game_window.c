@@ -1197,6 +1197,41 @@ static MAC void hook_gl_compile_shader(GLuint object) {
     free(source);
 }
 
+static int driver_is_newer_than_mac(void) {
+    static int is_newer = -1;
+    if (is_newer < 0) {
+        GLint major = 0, minor = 0;
+        glGetIntegerv(GL_MAJOR_VERSION, &major);
+        glGetIntegerv(GL_MINOR_VERSION, &minor);
+        if (!major) {
+            return 0;
+        }
+        is_newer = major > 4 || (major == 4 && minor > 1);
+    }
+    return is_newer;
+}
+
+static MAC const GLubyte *hook_gl_get_string(GLenum name) {
+    static char version[300];
+    if (name == GL_VERSION && driver_is_newer_than_mac()) {
+        snprintf(version, sizeof version, "4.1 (%s)", (const char *)glGetString(GL_VERSION));
+        return (const GLubyte *)version;
+    }
+    if (name == GL_SHADING_LANGUAGE_VERSION && driver_is_newer_than_mac()) {
+        return (const GLubyte *)"4.10";
+    }
+    return glGetString(name);
+}
+
+static MAC void hook_gl_get_integerv(GLenum name, GLint *value) {
+    glGetIntegerv(name, value);
+    if (name == GL_MAJOR_VERSION && driver_is_newer_than_mac()) {
+        *value = 4;
+    } else if (name == GL_MINOR_VERSION && driver_is_newer_than_mac()) {
+        *value = 1;
+    }
+}
+
 static MAC const GLubyte *hook_gl_get_stringi(GLenum name, GLuint i) {
     static const char *const mac_extensions[] = {
         "GL_ARB_blend_func_extended",
@@ -1504,8 +1539,8 @@ static MAC int hook_create_context(PixelFormat *format, GlContext *share, GlCont
         if (!real_choose_pixel_format ||
             !real_choose_pixel_format(g_helper_dc, attributes, NULL, 1, &g_pixel_format, &format_count) ||
             !format_count) {
-            LOG_ERROR("gl: no usable pixel format");
-            return 10002;
+            stop_with_error("This PC's graphics card does not offer what Roblox needs (OpenGL 4.1).\n\nGraphics: %s",
+                            g_gpu_name);
         }
         PIXELFORMATDESCRIPTOR format_info = {sizeof format_info, 1};
         DescribePixelFormat(g_helper_dc, g_pixel_format, sizeof format_info, &format_info);
@@ -2233,6 +2268,8 @@ void install_graphics_hooks(void) {
         replace_mac_function(LIBRARY_GL, text, g_gl_wrappers[i]);
     }
     replace_mac_function(LIBRARY_GL, "_glCompileShader", hook_gl_compile_shader);
+    replace_mac_function(LIBRARY_GL, "_glGetString", hook_gl_get_string);
+    replace_mac_function(LIBRARY_GL, "_glGetIntegerv", hook_gl_get_integerv);
     replace_mac_function(LIBRARY_GL, "_glGetStringi", hook_gl_get_stringi);
 
     struct {

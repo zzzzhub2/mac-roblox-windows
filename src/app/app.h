@@ -9,6 +9,7 @@ extern int g_is_packed;
 
 int find_mac_files(void);
 int open_packed_files(char *folder, size_t size);
+int decompress_chunk(const void *source, size_t size, void *destination, size_t length);
 
 void start_launcher(void);
 void show_launcher(int visible);
@@ -22,6 +23,11 @@ void create_loading_status(const char *run_id);
 void read_loading_file(wchar_t *text, size_t size);
 void report_loading_file(const char *path);
 void stop_loading_reports(void);
+
+void start_graphics_check(void);
+int prepare_graphics(void);
+int is_software_graphics(void);
+void load_software_graphics(void);
 
 void update_roblox(void);
 int undo_roblox_update(void);

@@ -52,6 +52,16 @@ They belong to Apple and Roblox. Keep them on your own PCs and do not publish th
 
 Good places to start reading: `main()` in `src/app/main.c`, then `run_roblox()` in `src/app/launcher.c`.
 
+## Mac thread data and Windows waits
+
+Mac code finds per-thread data through the FS base. Windows clears a user-set FS base when a thread blocks in a
+Windows wait (a plain user-mode exception does not). The kernel therefore puts the Mac thread pointer back after every
+handled exception (`handle_exception` in `src/kernel/syscalls.c`) and after the direct `pthread_rwlock` wait
+(`wait_for_lock` in `src/kernel/read_write_lock.c`). Without those two restores, the first TLS access after a wake
+turned into an access violation and a "tsd repair". In the background test the repair rate fell from about 24,400/s to
+2,160/s and the speed report went from 46 fps (1,091 ms slowest frame) to 53 fps (565 ms); the test's first frame,
+five edge clicks, continued drawing and no-crash checks all pass.
+
 How names work:
 
 | Start of the name | Meaning |
@@ -60,6 +70,14 @@ How names work:
 | `hook_` | takes the place of an Apple function |
 | `wrap_`, `real_` | our version of a Windows OpenGL function, and the original |
 | `mac_` | a macOS system call or something on the Mac side |
+
+## Graphics cards without OpenGL 4.1
+
+At every start the launcher checks whether the graphics card offers what Roblox needs. When it does not, as in most
+virtual machines, the program loads [Mesa](https://www.mesa3d.org) and the processor draws the picture instead. Menus
+work well that way, games are slow. The code is in `src/graphics/software_graphics.c`.
+
+`build.sh` downloads Mesa once with `tools/get_software_graphics.py` and checks that it is the expected file.
 
 ## Roblox updates
 
@@ -96,6 +114,8 @@ Switches for tests are environment variables:
 | `ROBLOX_DUMP_THREADS_AFTER=<seconds>` | log what every thread does, once |
 | `ROBLOX_TRACE_LIBRARIES=<names>` | log the first call of every function in these Apple libraries |
 | `ROBLOX_GRAPHICS_CARD=<name>` | use another graphics card of this PC |
+| `ROBLOX_SOFTWARE_GRAPHICS=1` | let the processor draw, whatever the graphics card is |
+| `ROBLOX_TEST_NO_GRAPHICS=1` | act as if the graphics card cannot run Roblox |
 | `ROBLOX_GL_DEBUG=1` | log complaints of the graphics driver |
 | `ROBLOX_NO_SHARP_PICTURES=1` | show Roblox's pictures at the size it uploads them |
 | `ROBLOX_TEST_PAGE=<address>` | open a page in the app's own web view |

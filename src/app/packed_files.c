@@ -60,7 +60,7 @@ static HWND g_setup_window, g_progress_bar, g_status_text, g_file_text;
 static const wchar_t *volatile g_current_file;
 static volatile LONG g_is_compressing, g_is_finished;
 
-static int decompress_chunk(const void *source, size_t size, void *destination, size_t length) {
+int decompress_chunk(const void *source, size_t size, void *destination, size_t length) {
     DECOMPRESSOR_HANDLE decompressor;
     SIZE_T unpacked_size = 0;
     if (!CreateDecompressor(COMPRESS_ALGORITHM_LZMS, NULL, &decompressor)) {

@@ -159,7 +159,7 @@ static void adjust_settings_file(const char *path, int has_weak_graphics, int is
 
 static void prepare_roblox_settings(void) {
     char pattern[MAX_PATH * 2], path[MAX_PATH * 3];
-    int has_weak_graphics = gpu_memory_mb() < 3000, is_first_start = 0;
+    int has_weak_graphics = is_software_graphics() || gpu_memory_mb() < 3000, is_first_start = 0;
     WIN32_FIND_DATAA found;
     snprintf(pattern, sizeof pattern, "%s" SETTINGS_FOLDER "\\GlobalBasicSettings_*.xml", g_mac_root);
     HANDLE search = FindFirstFileA(pattern, &found);
@@ -284,6 +284,7 @@ int main(int argc, char **argv) {
     if (options.check_imports_only) {
         return check_imports(program, started);
     }
+    load_software_graphics();
     start_mac_kernel();
     if (g_quiet) {
         start_discord_status();

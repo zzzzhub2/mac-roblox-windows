@@ -462,7 +462,11 @@ void start_launcher(void) {
         }
         show_launcher(1);
         if (!is_retry) {
+            start_graphics_check();
             update_roblox();
+            if (!prepare_graphics()) {
+                ExitProcess(0);
+            }
         }
         set_status(L"Starting Roblox...", 0);
         int next = run_roblox();
