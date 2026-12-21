@@ -83,7 +83,7 @@ python tests/memory_map.py <process id>
 
 ## PROOFS
 
-
+![mac](macexample.png)
 
 Switches for tests are environment variables:
 
