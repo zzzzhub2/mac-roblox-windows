@@ -1,0 +1,14 @@
+BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 120
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+AllowShortCaseLabelsOnASingleLine: false
+SeparateDefinitionBlocks: Always
+InsertBraces: true
+IndentCaseLabels: true
+SortIncludes: Never
+AlignEscapedNewlines: Left
+SpacesBeforeTrailingComments: 2

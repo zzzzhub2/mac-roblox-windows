@@ -1,0 +1,12 @@
+build/
+dist/
+__pycache__/
+*.exe
+
+mac-native-data/
+macdata/
+data/commpage.bin
+data/kernel_calls.tsv
+data/pictures-*.bin
+*.log
+Users/

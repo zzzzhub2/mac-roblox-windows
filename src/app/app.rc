@@ -1,0 +1,5 @@
+101 RCDATA "../../data/commpage.bin"
+102 RCDATA "../../data/kernel_patches.bin"
+1 ICON "../../build/app.ico"
+104 RCDATA "../../data/first_start_settings.xml"
+105 RCDATA "../../third_party/webview2/WebView2Loader.dll"
