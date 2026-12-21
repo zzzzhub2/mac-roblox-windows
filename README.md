@@ -81,6 +81,10 @@ python tests/run_tests.py
 python tests/memory_map.py <process id>
 ```
 
+## PROOFS
+
+
+
 Switches for tests are environment variables:
 
 | Switch | What it does |
