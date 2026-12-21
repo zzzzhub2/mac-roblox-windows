@@ -147,8 +147,12 @@ static LRESULT CALLBACK setup_window_proc(HWND window, UINT message, WPARAM wpar
         SetWindowTextW(g_status_text, text);
         const wchar_t *file = g_is_compressing ? NULL : g_current_file;
         size_t folder_length = wcslen(L"\\\\?\\") + wcslen(g_target_folder) + 1;
-        SetWindowTextW(g_file_text, file && wcslen(file) > folder_length ? file + folder_length : L"");
+        show_file_name(g_file_text, L"Unpacking ", file && wcslen(file) > folder_length ? file + folder_length : L"");
         return 0;
+    }
+    if (message == WM_CTLCOLORSTATIC) {
+        SetBkMode((HDC)wparam, TRANSPARENT);
+        return (LRESULT)GetSysColorBrush(COLOR_WINDOW);
     }
     if (message == WM_DESTROY) {
         PostQuitMessage(0);
@@ -170,7 +174,7 @@ static DWORD WINAPI setup_window_thread(LPVOID context) {
                               .lpszClassName = L"macsetup",
                               .hIcon = LoadIconW(instance, (LPCWSTR)MAKEINTRESOURCEW(1))};
     RegisterClassW(&window_class);
-    int w = 460, h = 150;
+    int w = 460, h = 155;
     g_setup_window = CreateWindowW(L"macsetup", L"Roblox", WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU,
                                    (GetSystemMetrics(SM_CXSCREEN) - w) / 2, (GetSystemMetrics(SM_CYSCREEN) - h) / 2, w,
                                    h, 0, 0, instance, 0);
@@ -178,10 +182,11 @@ static DWORD WINAPI setup_window_thread(LPVOID context) {
         CreateWindowW(L"STATIC", L"", WS_CHILD | WS_VISIBLE, 20, 38, 405, 18, g_setup_window, 0, instance, 0);
     g_progress_bar =
         CreateWindowW(PROGRESS_CLASSW, L"", WS_CHILD | WS_VISIBLE, 20, 64, 405, 16, g_setup_window, 0, instance, 0);
-    g_file_text = CreateWindowW(L"STATIC", L"", WS_CHILD | WS_VISIBLE | SS_PATHELLIPSIS | SS_NOPREFIX, 20, 14, 405, 18,
-                                g_setup_window, 0, instance, 0);
+    g_file_text = CreateWindowW(L"STATIC", L"", WS_CHILD | WS_VISIBLE | SS_NOPREFIX, 20, 14, 405, 18, g_setup_window, 0,
+                                instance, 0);
     SendMessageW(g_file_text, WM_SETFONT, (WPARAM)GetStockObject(DEFAULT_GUI_FONT), 0);
     SendMessageW(g_status_text, WM_SETFONT, (WPARAM)GetStockObject(DEFAULT_GUI_FONT), 0);
+    add_credit_label(g_setup_window);
     SetTimer(g_setup_window, 1, 100, NULL);
     SendMessageW(g_setup_window, WM_TIMER, 1, 0);
     ShowWindow(g_setup_window, SW_SHOW);

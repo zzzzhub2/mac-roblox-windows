@@ -46,6 +46,25 @@ static LRESULT CALLBACK launcher_window_proc(HWND window, UINT message, WPARAM w
     return DefWindowProcW(window, message, wparam, lparam);
 }
 
+void show_file_name(HWND label, const wchar_t *before, const wchar_t *path) {
+    enum { LONGEST = 58 };
+
+    wchar_t text[128];
+    size_t length = wcslen(path);
+    if (length > LONGEST) {
+        swprintf(text, 128, L"%ls...%ls", before, path + length - LONGEST);
+    } else {
+        swprintf(text, 128, L"%ls%ls", length ? before : L"", path);
+    }
+    SetWindowTextW(label, text);
+}
+
+void add_credit_label(HWND window) {
+    HWND label = CreateWindowW(L"STATIC", CREDIT_TEXT, WS_CHILD | WS_VISIBLE | SS_NOPREFIX, 20, 88, 405, 18, window, 0,
+                               GetModuleHandleW(NULL), 0);
+    SendMessageW(label, WM_SETFONT, (WPARAM)GetStockObject(DEFAULT_GUI_FONT), 0);
+}
+
 static DWORD WINAPI launcher_window_thread(LPVOID ready) {
     INITCOMMONCONTROLSEX control_classes = {sizeof control_classes, ICC_PROGRESS_CLASS};
     InitCommonControlsEx(&control_classes);
@@ -57,17 +76,18 @@ static DWORD WINAPI launcher_window_thread(LPVOID ready) {
                               .lpszClassName = L"macstarter",
                               .hIcon = LoadIconW(instance, (LPCWSTR)MAKEINTRESOURCEW(1))};
     RegisterClassW(&window_class);
-    int w = 460, h = 150;
+    int w = 460, h = 155;
     g_launcher_window = CreateWindowW(L"macstarter", L"Roblox", WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU,
                                       (GetSystemMetrics(SM_CXSCREEN) - w) / 2, (GetSystemMetrics(SM_CYSCREEN) - h) / 2,
                                       w, h, 0, 0, instance, 0);
-    g_file_label = CreateWindowW(L"STATIC", L"", WS_CHILD | WS_VISIBLE | SS_PATHELLIPSIS | SS_NOPREFIX, 20, 14, 405, 18,
+    g_file_label = CreateWindowW(L"STATIC", L"", WS_CHILD | WS_VISIBLE | SS_NOPREFIX, 20, 14, 405, 18,
                                  g_launcher_window, 0, instance, 0);
     g_status_label = CreateWindowW(L"STATIC", L"Starting Roblox...", WS_CHILD | WS_VISIBLE, 20, 38, 405, 18,
                                    g_launcher_window, 0, instance, 0);
     g_progress_bar = CreateWindowW(PROGRESS_CLASSW, L"", WS_CHILD | WS_VISIBLE | PBS_SMOOTH, 20, 64, 405, 16,
                                    g_launcher_window, 0, instance, 0);
     SendMessageW(g_progress_bar, PBM_SETRANGE32, 0, 1000);
+    add_credit_label(g_launcher_window);
     SendMessageW(g_file_label, WM_SETFONT, (WPARAM)GetStockObject(DEFAULT_GUI_FONT), 0);
     SendMessageW(g_status_label, WM_SETFONT, (WPARAM)GetStockObject(DEFAULT_GUI_FONT), 0);
     ShowWindow(g_launcher_window, is_background_test() ? SW_SHOWNOACTIVATE : SW_SHOW);
@@ -99,14 +119,13 @@ void set_status(const wchar_t *text, int progress) {
 
 static void show_loading_file(void) {
     static wchar_t shown[512];
-    wchar_t file[512], text[540];
+    wchar_t file[512];
     read_loading_file(file, 512);
     if (!g_launcher_window || !wcscmp(file, shown)) {
         return;
     }
     wcscpy(shown, file);
-    swprintf(text, 540, file[0] ? L"Loading %ls" : L"", file);
-    SetWindowTextW(g_file_label, text);
+    show_file_name(g_file_label, L"Loading ", file);
 }
 
 static int find_other_copies(DWORD *pid, int max, int *visible);

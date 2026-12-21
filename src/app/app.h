@@ -1,6 +1,8 @@
 #pragma once
 #include "common.h"
 
+#define CREDIT_TEXT L"made by pibbly (@credential_ on discord)"
+
 extern char g_files_dir[MAX_PATH];
 extern char g_mac_root[MAX_PATH];
 extern int g_is_packed;
@@ -13,6 +15,8 @@ void show_launcher(int visible);
 void set_status(const wchar_t *text, int progress);
 void signal_launcher(int closing);
 int is_background_test(void);
+void add_credit_label(HWND window);
+void show_file_name(HWND label, const wchar_t *before, const wchar_t *path);
 
 void create_loading_status(const char *run_id);
 void read_loading_file(wchar_t *text, size_t size);
