@@ -119,3 +119,35 @@ Switches for tests are environment variables:
 | `ROBLOX_GL_DEBUG=1` | log complaints of the graphics driver |
 | `ROBLOX_NO_SHARP_PICTURES=1` | show Roblox's pictures at the size it uploads them |
 | `ROBLOX_TEST_PAGE=<address>` | open a page in the app's own web view |
+
+# DISCLAIMER
+
+> [!CAUTION]
+> This is my "fun" side project, so it might have bugs or weird issues.
+> 
+> What is provided in this repository is purely for **educational purposes**, the author **does not support any types of client modification**.
+>
+> **The author takes no liability or responsibility** for how information provided in this repository is used. As stated before, the author is completely against client modifications.
+>
+> **Using this with malicious intent directly violates Roblox™ Terms of Service (ToS), which may result in account termination.** Any information about use of this data with malicious intent will be reported by the author.
+
+Roblox™ employees and engineers are directly allowed to use this repository to patch whatever they need. Furthermore, **if requested the repository will be taken down as soon as the author sees the notice. The author will fully cooperate under any circumstances.**
+
+> [!IMPORTANT]
+>For any issues or information you can directly contact me using information below:
+>
+>**DISCORD:** `credential_`
+>
+>**EMAIL:** [nikky@nikky.me](mailto:zzzzhubofficial@gmail.com)
+>
+> 
+>**Do not be scared to contact me if you have questions or issues related to the GITHUB!**
+
+If you appreciate my work a star would would be nice and also shows your support <3
+
+_This repository is licensed under the terms of the **Public License (PNPL-NC-1.0)**._
+
+This means that you are legally **not allowed** to sell, paywall or monetize content in this repository. The author reserves full right to issue legal take-down notices for any violations.
+
+Proper credit must be present to the author(s) of this repository if any original work is present.
+
