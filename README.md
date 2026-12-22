@@ -123,18 +123,14 @@ Switches for tests are environment variables:
 # DISCLAIMER
 
 > [!CAUTION]
-> This is my "fun" side project, so it might have bugs or weird issues.
-> 
-> What is provided in this repository is purely for **educational purposes**, the author **does not support any types of client modification**.
->
-> **The author takes no liability or responsibility** for how information provided in this repository is used. As stated before, the author is completely against client modifications.
->
-> **Using this with malicious intent directly violates Roblox™ Terms of Service (ToS), which may result in account termination.** Any information about use of this data with malicious intent will be reported by the author.
+> This is in *Beta* Bugs should be expected if you find something you want to add or remove please make a pull request!
 
-Roblox™ employees and engineers are directly allowed to use this repository to patch whatever they need. Furthermore, **if requested the repository will be taken down as soon as the author sees the notice. The author will fully cooperate under any circumstances.**
+> This was made for fun and shouldn't be used by Malicious Actors. Please refrain from slandering my name if you end up making a "Cheat" with this program as this was not designed for Malicious Practices.
+
+> If you work at Roblox (justmagic ghosting king) feel free to contact me if you want this removed.
 
 > [!IMPORTANT]
->For any issues or information you can directly contact me using information below:
+> For any issues or information you can directly contact me using information below:
 >
 >**DISCORD:** `credential_`
 >
