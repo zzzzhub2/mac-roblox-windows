@@ -145,9 +145,7 @@ Roblox™ employees and engineers are directly allowed to use this repository to
 
 If you appreciate my work a star would would be nice and also shows your support <3
 
-_This repository is licensed under the terms of the **Public License (PNPL-NC-1.0)**._
+_This repository is licensed under the terms of the **Diddy Protection Services**._
 
-This means that you are legally **not allowed** to sell, paywall or monetize content in this repository. The author reserves full right to issue legal take-down notices for any violations.
-
-Proper credit must be present to the author(s) of this repository if any original work is present.
+This means if you try to RESELL, or gain a profit from this without crediting me or diddy you will get oiled up and pibbly will be very angry at you dont get him mad.
 
