@@ -138,7 +138,7 @@ Roblox™ employees and engineers are directly allowed to use this repository to
 >
 >**DISCORD:** `credential_`
 >
->**EMAIL:** [nikky@nikky.me](mailto:zzzzhubofficial@gmail.com)
+>**EMAIL:** [zzzzhubofficial@gmail.com](mailto:zzzzhubofficial@gmail.com)
 >
 > 
 >**Do not be scared to contact me if you have questions or issues related to the GITHUB!**
